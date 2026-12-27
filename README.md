@@ -10,14 +10,39 @@
 
 ## Setup/start/stop related commands
 
-Start all
+### 1 service (`docker-compose-1.yaml`)
 ```shell
-docker-compose up -d
+docker compose -f docker-compose-1.yaml up -d
+docker compose -f docker-compose-1.yaml stop
 ```
 
-Stop all
+### 10 services (`docker-compose-10.yaml`)
 ```shell
-docker-compose stop
+docker compose -f docker-compose-10.yaml up -d
+docker compose -f docker-compose-10.yaml stop
+```
+
+### 20 services (`docker-compose-20.yaml`)
+```shell
+docker compose -f docker-compose-20.yaml up -d
+docker compose -f docker-compose-20.yaml stop
+```
+
+### 50 services (`docker-compose-50.yaml`)
+```shell
+docker compose -f docker-compose-50.yaml up -d
+docker compose -f docker-compose-50.yaml stop
+```
+
+### 100 services (`docker-compose-100.yaml`)
+```shell
+docker compose -f docker-compose-100.yaml up -d
+docker compose -f docker-compose-100.yaml stop
+```
+
+### Regenerate compose files
+```shell
+node scripts/generate-compose.mjs
 ```
 
 ## Other

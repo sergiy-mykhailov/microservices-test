@@ -11,6 +11,7 @@ import { OrdersModule } from './orders/orders.module';
     TypeOrmModule.forRoot({
       ...dataSourceOptions,
       autoLoadEntities: true,
+      migrationsRun: true,
     }),
     PingModule,
     UsersModule,
