@@ -3,14 +3,12 @@ FROM node:26.15.1-alpine3.24
 ARG APP_VERSION=unknown
 ENV APP_VERSION=$APP_VERSION
 
-ARG NPM_PUBLISHER_AUTH_TOKEN
-
-RUN mkdir -p /usr/src/app
-
 WORKDIR /usr/src/app
 
-COPY . /usr/src/app
+COPY package*.json ./
 
 RUN npm ci
+
+COPY . .
 
 CMD [ "npm", "run", "start:dev" ]

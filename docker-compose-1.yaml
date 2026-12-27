@@ -1,0 +1,47 @@
+name: microservices-test
+
+networks:
+  microservices-test-network:
+    driver: bridge
+
+services:
+  api-1:
+    container_name: api-1
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile.local
+#    depends_on:
+#      - api-db-1
+    env_file:
+      - ./services/api/.env
+    volumes:
+      - ./services/api:/usr/src/app
+      - /usr/src/app/node_modules
+    restart: on-failure
+    stop_signal: SIGTERM
+    stop_grace_period: 30s
+    ports:
+      - "8100:8100"
+    hostname: api-1
+    networks:
+      - microservices-test-network
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+#  api-db-1:
+#    container_name: api-db-1
+#    image: postgres:17.5
+#    restart: on-failure
+#    command: postgres -c 'max_connections=200'
+#    shm_size: 256mb
+#    env_file:
+#      - ./services/api/.env
+#    volumes:
+#      - ./db/api-db-1:/var/lib/postgresql/data
+#    ports:
+#      - 5432:5432
+#    hostname: api-db-1
+#    networks:
+#      - microservices-test-network
